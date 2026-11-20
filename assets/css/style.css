@@ -441,3 +441,9 @@ tfoot th {
         position: static;
     }
 }
+
+/* Navigasi tambahan RPL */
+.rpl-nav {display:flex;gap:10px;flex-wrap:wrap;padding:14px 24px;background:#fff;border-bottom:1px solid #e6e9ee}
+.rpl-nav a {color:#344054;text-decoration:none;border-radius:8px;padding:9px 13px;font-weight:600;font-size:14px}
+.rpl-nav a:hover,.rpl-nav a.active {background:#eaf2ff;color:#175cd3}
+@media print {.rpl-nav{display:none}}

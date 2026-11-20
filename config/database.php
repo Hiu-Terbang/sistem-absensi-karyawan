@@ -1,12 +1,13 @@
 <?php
-$host = 'localhost';
+$host = '127.0.0.1';
+$port = 3307; // XAMPP kamu; ubah bila port MySQL berbeda
 $dbname = 'absen_karyawan';
 $username = 'root';
 $password = '';
 
 try {
     $pdo = new PDO(
-        "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
+        "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
         $username,
         $password,
         [

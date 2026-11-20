@@ -19,6 +19,7 @@
     </div>
 </header>
 
+<nav class="rpl-nav"><a class="active" href="index.php">Absensi</a><a href="management.php?tab=dashboard">Dashboard &amp; Manajemen</a><a href="management.php?tab=projects">Proyek</a><a href="management.php?tab=payroll">Penggajian</a><a href="management.php?tab=reports">Laporan</a></nav>
 <section class="toolbar">
     <div class="toolbar-main">
         <button class="btn primary" id="addEmployeeBtn">＋ Tambah Karyawan</button>

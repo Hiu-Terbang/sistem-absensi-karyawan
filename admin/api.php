@@ -70,6 +70,17 @@ if ($action === 'data') {
     exit;
 }
 
+if ($action === 'settings') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') jsonError('Gunakan POST.', 405);
+    $month = (int) ($_POST['month'] ?? 0);
+    $year = (int) ($_POST['year'] ?? 0);
+    $rate = (float) ($_POST['overtimeRate'] ?? -1);
+    if ($month < 1 || $month > 12 || $year < 2000 || $year > 2100 || $rate < 0) jsonError('Pengaturan tidak valid.');
+    $stmt = $pdo->prepare('INSERT INTO monthly_settings (month,year,overtime_rate) VALUES (?,?,?) ON DUPLICATE KEY UPDATE overtime_rate=VALUES(overtime_rate)');
+    $stmt->execute([$month,$year,$rate]);
+    echo json_encode(['success'=>true]); exit;
+}
+
 if ($action === 'employee-create') {
     $name = trim($_POST['name'] ?? '');
     $rate = max(0, (float) ($_POST['rate'] ?? 0));

@@ -359,9 +359,15 @@ $("yearSelect").addEventListener("change", async e => {
     }
 });
 
-$("overtimeRate").addEventListener("change", () => {
-    overtimeRate = Number($("overtimeRate").value || 0);
-    render();
+$("overtimeRate").addEventListener("change", async () => {
+    const next = Math.max(0, Number($("overtimeRate").value || 0));
+    try {
+        const body = new URLSearchParams({month:String(currentMonth+1),year:String(currentYear),overtimeRate:String(next)});
+        const response = await fetch('admin/api.php?action=settings', {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+        if (!response.ok) throw new Error('Gagal menyimpan tarif lembur.');
+        overtimeRate = next;
+        render();
+    } catch (error) { alert(error.message); $("overtimeRate").value = overtimeRate; }
 });
 
 $("addEmployeeBtn").addEventListener("click", openModal);
