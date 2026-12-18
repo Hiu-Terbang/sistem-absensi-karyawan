@@ -1,7 +1,3 @@
-CREATE DATABASE IF NOT EXISTS absen_karyawan
-CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE absen_karyawan;
-
 CREATE TABLE IF NOT EXISTS employees (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
@@ -40,8 +36,6 @@ CREATE TABLE IF NOT EXISTS monthly_extras (
     CONSTRAINT fk_extras_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Fitur RPL V2
-USE absen_karyawan;
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS phone VARCHAR(30) NULL;
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS role VARCHAR(60) NOT NULL DEFAULT 'Tukang';
 CREATE TABLE IF NOT EXISTS projects (
