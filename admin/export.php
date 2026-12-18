@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config/helpers.php';
 
 $month = max(1, min(12, (int) ($_GET['month'] ?? date('n'))));
 $year = (int) ($_GET['year'] ?? date('Y'));
-$days = cal_days_in_month(CAL_GREGORIAN, $month, $year);
+$days = (int) date('t', mktime(0, 0, 0, $month, 1, $year));
 $employees = $pdo->query("SELECT id, name, daily_rate FROM employees WHERE is_active=1 ORDER BY name")->fetchAll();
 
 $start = sprintf('%04d-%02d-01', $year, $month);
