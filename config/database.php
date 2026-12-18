@@ -1,9 +1,9 @@
 <?php
-$host = '127.0.0.1';
-$port = 3307; // XAMPP kamu; ubah bila port MySQL berbeda
-$dbname = 'absen_karyawan';
-$username = 'root';
-$password = '';
+$host = 'sql202.infinityfree.com';
+$port = 3306;
+$dbname = 'if0_43712521_hiuterbang';
+$username = 'if0_43712521';
+$password = 'fika0207';
 
 try {
     $pdo = new PDO(
@@ -17,6 +17,6 @@ try {
     );
 } catch (PDOException $e) {
     http_response_code(500);
-    die('Koneksi database gagal. Pastikan MySQL aktif dan database sudah dibuat.');
+    die('Error: ' . $e->getMessage());
 }
 ?>
