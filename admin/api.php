@@ -14,7 +14,7 @@ $action = $_GET['action'] ?? '';
 if ($action === 'data') {
     $month = max(1, min(12, (int) ($_GET['month'] ?? date('n'))));
     $year = (int) ($_GET['year'] ?? date('Y'));
-    $days = cal_days_in_month(CAL_GREGORIAN, $month, $year);
+    $days = (int) date('t', mktime(0, 0, 0, $month, 1, $year));
 
     $setting = $pdo->prepare(
         "SELECT overtime_rate FROM monthly_settings WHERE month = ? AND year = ?"
@@ -131,7 +131,7 @@ if ($action === 'attendance') {
 
     $allowed = ['', '1', '0.5', '0', 'X', 'R'];
     if ($employeeId < 1 || $month < 1 || $month > 12 ||
-        $day < 1 || $day > cal_days_in_month(CAL_GREGORIAN, $month, $year) ||
+        $day < 1 || $day > (int) date('t', mktime(0, 0, 0, $month, 1, $year)) ||
         !in_array($value, $allowed, true)) {
         jsonError('Data absensi tidak valid.');
     }
