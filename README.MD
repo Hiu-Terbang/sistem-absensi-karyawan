@@ -69,3 +69,6 @@ git checkout -b tes-auto-merge
 git add .
 git commit -m "tes auto merge"
 git push -u origin tes-auto-merge
+
+      - name: Tunggu sebentar
+        run: sleep 30
