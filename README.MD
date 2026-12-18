@@ -64,3 +64,8 @@ Pada `management.php` menu Karyawan, Proyek, Riwayat Bon, Penggajian, dan Lapora
 
 
 ada penambahan slip gaji di bagian "penggajian"
+
+git checkout -b tes-auto-merge
+git add .
+git commit -m "tes auto merge"
+git push -u origin tes-auto-merge
