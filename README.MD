@@ -61,3 +61,6 @@ Pada `management.php` menu Karyawan, Proyek, Riwayat Bon, Penggajian, dan Lapora
 - Import maksimal 2 MB dan 1000 baris per file; cek hasilnya setelah import.
 - `database/schema.sql` untuk instalasi baru, `database/upgrade_v2.sql` untuk database V1. Jangan menghapus database lama saat upgrade.
 - Penggunaan lokal untuk tugas RPL; **belum memiliki autentikasi** dan belum layak dipasang publik tanpa keamanan tambahan.
+
+
+ada penambahan slip gaji di bagian "penggajian"
